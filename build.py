@@ -72,13 +72,14 @@ sports_os_apps = [
 
 papers = [
     ("Published in journals", [
-        ("Formulation of Sports Talent Identification Framework", "https://recentscientific.com/formulation-framework-sports-talent-identification", "International Journal of Recent Scientific Research"),
-        ("Cardiovascular Fitness, Sleep Quality, Depression, Fatigue and Quality of Life with respect to Glycated Hemoglobin in Type 2 Diabetes", "https://karger.com/ijd/article/25/3-4/155/175788/Analysis-of-Cardiovascular-Fitness-Sleep-Quality", "International Journal of Diabetes and Metabolism"),
+        ("Formulation of Sports Talent Identification Framework", "https://recentscientific.com/formulation-framework-sports-talent-identification", "Pathak, S. K., Subramanyam, A., & Philip, B. · International Journal of Recent Scientific Research"),
+        ("Cardiovascular Fitness, Sleep Quality, Depression, Fatigue and Quality of Life with respect to Glycated Hemoglobin in Type 2 Diabetes", "https://karger.com/ijd/article/25/3-4/155/175788/Analysis-of-Cardiovascular-Fitness-Sleep-Quality", "Pathak, S., & Shenoy, S. · 2019 · International Journal of Diabetes and Metabolism"),
     ]),
     ("Book chapter", [
-        ("Temporal Features and Performance in Compound Archery: A Sweet Spot Analysis", "https://www.cambridgescholars.com/product/978-1-0364-8991-5/", "In Advances in Sports Engineering and Computational Modelling, Cambridge Scholars Publishing, December 2026, p. 497"),
+        ("Temporal Features and Performance in Compound Archery: A Sweet Spot Analysis", "https://www.cambridgescholars.com/product/978-1-0364-8991-5/", "Pathak, S., Sudarsanam, N., & Majumdar, P. · In Advances in Sports Engineering and Computational Modelling, Cambridge Scholars Publishing, December 2026, p. 497"),
     ]),
     ("Conference papers", [
+        ("Neck plyometrics improve rate of force development (RFD) in schoolgirl rugby players", "", "Pathak, S., Connor, M., & Bussey, M. · Peer reviewed · Proceedings of the Sport and Exercise Science New Zealand (SESNZ) Annual Conference, Hamilton, New Zealand, 2026"),
         ("Temporal Dynamics and Performance in Recurve Archery: A Statistical Analysis of Elite Archers", "", "Accepted for presentation, ICSE 2025, New Delhi"),
         ("Development of a Sport Science Scoring System: Integrating Decision-Making Models for Performance and Injury Analysis", "", "Accepted for presentation, ICSE 2025, New Delhi"),
     ]),
@@ -93,10 +94,10 @@ magazine_articles = [
 books = [
     ("Khel Yoga III (Grade 3)", NCERT + "ceky1=0-7", "Textbook Development Team · ISBN 978-93-5292-864-4"),
     ("Khel Yoga IV (Grade 4)", NCERT + "deky1=0-3", "Reviewer · ISBN 978-93-5729-022-7"),
-    ("Khel Yoga V (Grade 5)", "", "Textbook Development Team"),
+    ("Khel Yoga V (Grade 5)", "", "Textbook Development Team · ISBN 978-93-5729-028-9"),
     ("Khel Yatra VI (Grade 6)", NCERT + "feky1=0-5", "Textbook Development Team · ISBN 978-93-5292-915-3"),
     ("Khel Yatra VII (Grade 7)", NCERT + "geky1=0-6", "Textbook Development Team · ISBN 978-93-5729-760-8"),
-    ("Khel Yatra VIII (Grade 8)", "", "Textbook Development Team"),
+    ("Khel Yatra VIII (Grade 8)", "", "Textbook Development Team · ISBN 978-93-5729-520-8"),
     ("Khel Praveen (Grade 9)", "https://ncert.nic.in/textbook/pdf/iehp1ps.pdf", "Textbook Development Team · ISBN 978-93-5729-372-3"),
     ("Why and How Do Numbers Matter in Sports?", "", "Author · under development"),
 ]

@@ -62,7 +62,7 @@ const size = () => {
 };
 const height = (x, t, amp, phase) => {
   const p = x / 150 - t + phase;
-  return H - 125 - amp * 26 * (Math.sin(p) + .5 * Math.sin(2 * p + .8) + .22 * Math.sin(5 * p));
+  return H - 64 - amp * 16 * (Math.sin(p) + .5 * Math.sin(2 * p + .8) + .22 * Math.sin(5 * p));
 };
 const draw = ms => {
   const t = ms / 1400;
