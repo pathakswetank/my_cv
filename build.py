@@ -25,6 +25,9 @@ def entry(title, org, date, points=()):
 
 
 experience = [
+    ("Teaching Assistant, Biomechanics", "University of Otago, New Zealand", "Jul 2026 – Nov 2026", []),
+    ("Research Assistant, ORCHID Project", "University of Otago, New Zealand", "Jan 2026 – Jun 2026", [
+        "Worked on the ORCHID study of head acceleration events in community rugby, measured with instrumented mouthguards."]),
     ("Senior Consultant, National Curriculum Framework", "Ministry of Education, Government of India", "Oct 2024 – Jan 2026", [
         "Member of the Curricular Area Group (Health, Wellness, Physical Education and Sports) implementing NCF-SE 2023, aligned with NEP 2020.",
         "Developed syllabi, textbooks and digital learning resources for Physical Education and Well-being, Grades 3–12.",
@@ -163,31 +166,27 @@ def start_of(date):
 
 
 def timeline():
-    rows = [("Work", e) for e in experience]
+    rows = [("Teaching" if e[0].startswith("Teaching") else "Work", e) for e in experience]
     rows += [("Education", e) for e in education]
     # education is listed by year only; these are the start months from the CV
     starts = {"2020 – 2021": (2020, 6), "2017 – 2019": (2017, 7), "2012 – 2017": (2012, 8)}
     rows.append(("Teaching", ("Mentor and Teacher, Sports Analytics", "Online classes: curriculum, lectures, projects and assessment", "Mar 2023 – Jun 2024", ())))
     rows.sort(key=lambda r: starts.get(r[1][2]) or start_of(r[1][2]), reverse=True)
-    out, year, side = [], None, 0
+    out = []
     for kind, e in rows:
         y = (starts.get(e[2]) or start_of(e[2]))[0]
-        if y != year:
-            year = y
-            out.append(f'<div class="year"><span>{y}</span></div>')
-        cls = f'{"left" if side % 2 == 0 else "right"} {kind.lower()}'
-        out.append(entry(*e).replace("<article>", f'<article class="{cls}"><p class="kind">{kind}</p>', 1))
-        side += 1
+        card = entry(*e).replace("<article>", f'<article><p class="kind">{kind}</p>', 1)
+        out.append(f'<li class="stop {kind.lower()}"><span class="yr">{y}</span>{card}</li>')
     buttons = "".join(f'<button type="button" data-kind="{k}" aria-pressed="{str(k == "all").lower()}">{n}</button>'
                       for k, n in [("all", "All"), ("work", "Work"), ("education", "Education"), ("teaching", "Teaching")])
-    return f'<div class="filters">{buttons}</div><div class="timeline">{"".join(out)}</div>'
+    return f'<div class="controls"><div class="filters">{buttons}</div><div class="arrows"><button type="button" id="prev" aria-label="Newer entries">←</button><button type="button" id="next" aria-label="Older entries">→</button></div></div><div class="track" tabindex="0" role="region" aria-label="Timeline, newest first"><ol class="timeline">{"".join(out)}</ol></div>'
 
 
 body = "".join([
     section("about", "About", ul([
         "PhD student at the University of Otago, New Zealand, modelling cumulative head impact load in relation to concussion.",
-        "Sports physiotherapist and sports scientist with 5+ years in rehabilitation, injury prevention, assessment and biomechanics.",
-        "Data scientist with 3+ years, building models that predict human performance and health outcomes.",
+        "Sports physiotherapist and sports scientist with 9+ years in rehabilitation, injury prevention, assessment and biomechanics.",
+        "Data scientist with 5+ years, building models that predict human performance and health outcomes.",
         "Full stack developer with 2+ years in React, React Native, Python and Django."])),
     section("timeline", "Timeline", timeline()),
     section("projects", "Projects", cards(projects)),
@@ -211,7 +210,7 @@ links = " ".join(a(t, u) for t, u in [
 ])
 
 stats = "".join(f"<div><b>{n}</b><span>{t}</span></div>" for n, t in [
-    ("5+", "years in sports science"), ("3+", "years in data science"),
+    ("9+", "years in sports science"), ("5+", "years in data science"),
     ("7", "NCERT textbooks"), (str(len(blogs)), "blog articles")])
 
 page = f"""<!DOCTYPE html>

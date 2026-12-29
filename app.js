@@ -10,19 +10,27 @@ const spy = () => {
 addEventListener("scroll", spy, { passive: true });
 spy();
 
-// timeline filter: keep cards alternating and hide empty years
+// horizontal timeline: arrows and filter
+const track = document.querySelector(".track"), prev = document.getElementById("prev"), next = document.getElementById("next");
+const arrows = () => {
+  prev.disabled = track.scrollLeft < 8;
+  next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 8;
+};
+const move = dir => track.scrollBy({
+  left: dir * Math.max(300, track.clientWidth * .7),
+  behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+});
+prev.onclick = () => move(-1);
+next.onclick = () => move(1);
+track.addEventListener("scroll", arrows, { passive: true });
+addEventListener("resize", arrows);
+arrows();
 all(".filters button").forEach(button => button.onclick = () => {
   const kind = button.dataset.kind;
   all(".filters button").forEach(b => b.setAttribute("aria-pressed", b === button));
-  let side = 0, year = null;
-  all(".timeline > *").forEach(el => {
-    if (el.classList.contains("year")) { year = el; el.hidden = true; return; }
-    el.hidden = kind !== "all" && !el.classList.contains(kind);
-    if (el.hidden) return;
-    year.hidden = false;
-    el.classList.remove("left", "right");
-    el.classList.add(side++ % 2 ? "right" : "left", "in");
-  });
+  all(".stop").forEach(el => { el.hidden = kind !== "all" && !el.classList.contains(kind); });
+  track.scrollLeft = 0;
+  arrows();
 });
 
 // blog search
