@@ -201,12 +201,17 @@ def timeline():
     return f'<div class="controls"><div class="filters">{buttons}</div><div class="arrows"><button type="button" id="prev" aria-label="Newer entries">←</button><button type="button" id="next" aria-label="Older entries">→</button></div></div><div class="track" tabindex="0" role="region" aria-label="Timeline, newest first"><ol class="timeline">{"".join(out)}</ol></div>'
 
 
+stats = "".join(f"<div><b>{n}</b><span>{t}</span></div>" for n, t in [
+    ("9+", "years in sports science"), ("5+", "years in data science"),
+    ("7", "NCERT textbooks"), (str(len(blogs)), "blog posts")])
+
+
 body = "".join([
-    section("about", "About", ul([
+    section("about", "About", '<div class="prose">' + "".join(f"<p>{escape(t)}</p>" for t in [
         "PhD student at the School of Physical Education, Sport and Exercise Sciences, University of Otago, New Zealand, modelling cumulative head impact load in relation to concussion.",
         "Sports physiotherapist and sports scientist with 9+ years in rehabilitation, injury prevention, assessment and biomechanics.",
         "Data scientist with 5+ years, building models that predict human performance and health outcomes.",
-        "Full stack developer with 2+ years in React, React Native, Python and Django."])),
+        "Full stack developer with 2+ years in React, React Native, Python and Django."]) + f'</div><div class="stats">{stats}</div>'),
     section("timeline", "Timeline", timeline()),
     section("projects", "Projects", cards(projects)),
     section("papers", "Research Papers", "".join(
@@ -223,19 +228,16 @@ body = "".join([
 ])
 
 nav = "".join(f'<a href="#{i}">{n}</a>' for i, n in [
-    ("timeline", "Timeline"), ("projects", "Projects"), ("papers", "Papers"),
+    ("about", "About"), ("timeline", "Timeline"), ("projects", "Projects"), ("papers", "Papers"),
     ("books", "Books"), ("skills", "Skills"), ("awards", "Honours"), ("writing", "Articles &amp; Blogs")])
 
-links = " ".join(a(t, u) for t, u in [
+contact = "".join(f"<li>{a(t, u)}</li>" for t, u in [
+    ("Email", "mailto:swetankpathak@gmail.com"),
     ("LinkedIn", "https://www.linkedin.com/in/swetank-pathak-67826511b/"),
     ("Medium", "https://swetankpathak.medium.com/"),
     ("Portfolio", "https://eportfolio.greatlearning.in/swetank-kumar-pathak"),
     ("Sports Weekly", "https://open.spotify.com/show/64zW39Y6qn5hjABTtRHlN2"),
 ])
-
-stats = "".join(f"<div><b>{n}</b><span>{t}</span></div>" for n, t in [
-    ("9+", "years in sports science"), ("5+", "years in data science"),
-    ("7", "NCERT textbooks"), (str(len(blogs)), "blog posts")])
 
 page = f"""<!DOCTYPE html>
 <html lang="en">
@@ -249,19 +251,17 @@ page = f"""<!DOCTYPE html>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><canvas id="signals" aria-hidden="true"></canvas><div class="wrap hero">
-<div>
-<span class="pill">PhD Student · School of Physical Education, Sport and Exercise Sciences · University of Otago</span>
-<h1>Swetank Kumar<span>Pathak</span></h1>
+<div class="shell">
+<aside class="side">
+<img class="avatar" src="photo.jpg" alt="Swetank Kumar Pathak" width="112" height="112">
+<h1>Swetank Kumar Pathak</h1>
+<p class="role">PhD Student, School of Physical Education, Sport and Exercise Sciences, University of Otago</p>
 <p class="lead">Sports scientist and physiotherapist researching concussion, biomechanics and AI. My PhD models cumulative head impact load, from head acceleration events to decision support.</p>
-<div class="links"><a href="mailto:swetankpathak@gmail.com">Email me</a> {links}</div>
+<nav aria-label="Sections">{nav}</nav>
+<ul class="contact">{contact}</ul>
+</aside>
+<main>{body}<footer><p>Let's talk about sport, data and software: <a href="mailto:swetankpathak@gmail.com">swetankpathak@gmail.com</a></p><p>© Swetank Kumar Pathak</p></footer></main>
 </div>
-<div class="photo"><img src="photo.jpg" alt="Swetank Kumar Pathak" width="300" height="340"></div>
-</div></header>
-<div class="wrap"><div class="stats">{stats}</div></div>
-<nav class="wrap" aria-label="Sections"><div class="bar"><div class="tabs">{nav}</div></div></nav>
-<main class="wrap">{body}</main>
-<footer><div class="wrap"><p>Let's talk about sport, data and software: <a href="mailto:swetankpathak@gmail.com">swetankpathak@gmail.com</a></p><p>© Swetank Kumar Pathak</p></div></footer>
 <script src="app.js"></script>
 </body>
 </html>
