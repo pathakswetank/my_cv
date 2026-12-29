@@ -25,8 +25,8 @@ def entry(title, org, date, points=()):
 
 
 experience = [
-    ("Teaching Assistant, Biomechanics", "University of Otago, New Zealand", "Jul 2026 – Nov 2026", []),
-    ("Research Assistant, ORCHID Project", "University of Otago, New Zealand", "Jan 2026 – Jun 2026", [
+    ("Teaching Assistant, Biomechanics", "School of Physical Education, Sport and Exercise Sciences, University of Otago, New Zealand", "Jul 2026 – Nov 2026", []),
+    ("Research Assistant, ORCHID Project", "School of Physical Education, Sport and Exercise Sciences, University of Otago, New Zealand", "Jan 2026 – Jun 2026", [
         "Worked on the ORCHID study of head acceleration events in community rugby, measured with instrumented mouthguards."]),
     ("Senior Consultant, National Curriculum Framework", "Ministry of Education, Government of India", "Oct 2024 – Jan 2026", [
         "Member of the Curricular Area Group (Health, Wellness, Physical Education and Sports) implementing NCF-SE 2023, aligned with NEP 2020.",
@@ -75,13 +75,12 @@ papers = [
         ("Formulation of Sports Talent Identification Framework", "https://recentscientific.com/formulation-framework-sports-talent-identification", "International Journal of Recent Scientific Research"),
         ("Cardiovascular Fitness, Sleep Quality, Depression, Fatigue and Quality of Life with respect to Glycated Hemoglobin in Type 2 Diabetes", "https://karger.com/ijd/article/25/3-4/155/175788/Analysis-of-Cardiovascular-Fitness-Sleep-Quality", "International Journal of Diabetes and Metabolism"),
     ]),
+    ("Book chapter", [
+        ("Temporal Features and Performance in Compound Archery: A Sweet Spot Analysis", "https://www.cambridgescholars.com/product/978-1-0364-8991-5/", "In Advances in Sports Engineering and Computational Modelling, Cambridge Scholars Publishing, December 2026, p. 497"),
+    ]),
     ("Conference papers", [
         ("Temporal Dynamics and Performance in Recurve Archery: A Statistical Analysis of Elite Archers", "", "Accepted for presentation, ICSE 2025, New Delhi"),
         ("Development of a Sport Science Scoring System: Integrating Decision-Making Models for Performance and Injury Analysis", "", "Accepted for presentation, ICSE 2025, New Delhi"),
-    ]),
-    ("Under peer review", [
-        ("Temporal Features and Performance in Compound Archery: A Sweet Spot Analysis", "", "Sports Biomechanics, under peer review"),
-        ("Using the Bland–Altman Plot to Measure Agreement between the Lower Extremity Functional Scale and IKDC Form in Complex Knee Injury", "", "Under peer review"),
     ]),
 ]
 
@@ -203,7 +202,7 @@ def timeline():
 
 body = "".join([
     section("about", "About", ul([
-        "PhD student at the University of Otago, New Zealand, modelling cumulative head impact load in relation to concussion.",
+        "PhD student at the School of Physical Education, Sport and Exercise Sciences, University of Otago, New Zealand, modelling cumulative head impact load in relation to concussion.",
         "Sports physiotherapist and sports scientist with 9+ years in rehabilitation, injury prevention, assessment and biomechanics.",
         "Data scientist with 5+ years, building models that predict human performance and health outcomes.",
         "Full stack developer with 2+ years in React, React Native, Python and Django."])),
@@ -251,7 +250,7 @@ page = f"""<!DOCTYPE html>
 <body>
 <header><canvas id="signals" aria-hidden="true"></canvas><div class="wrap hero">
 <div>
-<span class="pill">PhD Student · University of Otago, New Zealand</span>
+<span class="pill">PhD Student · School of Physical Education, Sport and Exercise Sciences · University of Otago</span>
 <h1>Swetank Kumar<span>Pathak</span></h1>
 <p class="lead">Sports scientist and physiotherapist researching concussion, biomechanics and AI. My PhD models cumulative head impact load, from head acceleration events to decision support.</p>
 <div class="links"><a href="mailto:swetankpathak@gmail.com">Email me</a> {links}</div>
