@@ -194,11 +194,13 @@ def timeline():
     out = []
     for kind, e in rows:
         y = (starts.get(e[2]) or start_of(e[2]))[0]
-        card = entry(*e).replace("<article>", f'<article><p class="kind">{kind}</p>', 1)
-        out.append(f'<li class="stop {kind.lower()}"><span class="yr">{y}</span>{card}</li>')
+        now = "Present" in e[2]
+        label = kind + (" · Now" if now else "")
+        card = entry(*e).replace("<article>", f'<article><p class="kind">{label}</p>', 1)
+        out.append(f'<li class="stop {kind.lower()}{" now" if now else ""}" data-year="{y}"><span class="yr">{y}</span>{card}</li>')
     buttons = "".join(f'<button type="button" data-kind="{k}" aria-pressed="{str(k == "all").lower()}">{n}</button>'
                       for k, n in [("all", "All"), ("work", "Work"), ("education", "Education"), ("teaching", "Teaching")])
-    return f'<div class="controls"><div class="filters">{buttons}</div><div class="arrows"><button type="button" id="prev" aria-label="Newer entries">←</button><button type="button" id="next" aria-label="Older entries">→</button></div></div><div class="track" tabindex="0" role="region" aria-label="Timeline, newest first"><ol class="timeline">{"".join(out)}</ol></div>'
+    return f'<div class="controls"><div class="filters">{buttons}</div><div class="arrows"><button type="button" id="prev" aria-label="Newer entries">←</button><button type="button" id="next" aria-label="Older entries">→</button></div></div><div class="track-wrap" data-start="true"><div class="track" tabindex="0" role="region" aria-label="Timeline, newest first"><ol class="timeline">{"".join(out)}</ol></div></div>'
 
 
 stats = "".join(f"<div><b>{n}</b><span>{t}</span></div>" for n, t in [
