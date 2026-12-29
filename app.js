@@ -59,3 +59,5 @@ document.getElementById("search").oninput = e => {
   all("ul.cols li").forEach(li => { li.hidden = !li.textContent.toLowerCase().includes(q); });
   all(".group").forEach(g => { g.hidden = !g.querySelector("li:not([hidden])"); });
 };
+
+document.getElementById("pdf").onclick = () => window.print();

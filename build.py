@@ -261,6 +261,7 @@ page = f"""<!DOCTYPE html>
 <p class="lead">Sports scientist and physiotherapist researching concussion, biomechanics and AI. My PhD models cumulative head impact load, from head acceleration events to decision support.</p>
 <nav aria-label="Sections">{nav}</nav>
 <ul class="contact">{contact}</ul>
+<button class="pdf" id="pdf" type="button"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Save as PDF</button>
 </aside>
 <main>{body}<footer><p>Let's talk about sport, data and software: <a href="mailto:swetankpathak@gmail.com">swetankpathak@gmail.com</a></p><p>© Swetank Kumar Pathak</p></footer></main>
 </div>
