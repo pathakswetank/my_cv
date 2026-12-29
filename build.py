@@ -48,6 +48,7 @@ experience = [
 ]
 
 projects = [
+    ("My Sports OS", "https://mysportsos.com/", "Developed a family of five sports apps, from athlete monitoring to hiring.", "Web · iOS · Android"),
     ("Kabaddi Pro", "https://kabaddipro.in/", "React + Vite platform for player performance analysis, with event-based video playback, heatmaps and live dashboards.", "React · Vite"),
     ("Yoga Pose Evaluation", "", "Scores 12 asanas against National Yoga Olympiad 2025 criteria using body landmarks; optimised for edge devices.", "TensorFlow · MediaPipe"),
     ("Athlete Monitoring System", "", "Web and mobile platform for performance, training load, medical records and injury-risk dashboards.", "Django · React · React Native"),
@@ -55,6 +56,15 @@ projects = [
     ("Sports Talent Identification, Karnataka", "", "Led a data-driven grass-roots programme across Karnataka's districts for the state government.", "ETL · EDA · ML · Tableau"),
     ("Social Media Analytics (Capstone)", "", "Exploratory analysis, clustering and prediction.", "Python · Ensembles · Neural networks"),
     ("Diet Prediction", "", "Classification model that suggests diets for rural Karnataka from basic body measurements.", "Machine learning"),
+]
+
+# shown inside the My Sports OS card
+sports_os_apps = [
+    ("MySportsOS", "https://mysportsos.com/", "Athlete monitoring, video analysis and team management for coaches and clubs"),
+    ("FitID", "https://fitid.mysportsos.com/", "Phone-based tests of strength, endurance, power, balance, reaction and running"),
+    ("Analyze", "https://analyze.mysportsos.com/", "AI video coaching for cricket and badminton"),
+    ("Hire", "https://hire.mysportsos.com/", "Sports science jobs and hiring with role-specific assessments"),
+    ("Connect", "https://connect.mysportsos.com/", "Find and book local sports grounds"),
 ]
 
 publications = [
@@ -76,6 +86,7 @@ books = [
     ("Khel Yatra VI (Grade 6)", NCERT + "feky1=0-5", "Textbook Development Team · ISBN 978-93-5292-915-3"),
     ("Khel Yatra VII (Grade 7)", NCERT + "geky1=0-6", "Textbook Development Team · ISBN 978-93-5729-760-8"),
     ("Khel Yatra VIII (Grade 8)", "", "Textbook Development Team"),
+    ("Khel Praveen (Grade 9)", "https://ncert.nic.in/textbook/pdf/iehp1ps.pdf", "Textbook Development Team · ISBN 978-93-5729-372-3"),
     ("Why and How Do Numbers Matter in Sports?", "", "Author · under development"),
 ]
 
@@ -112,6 +123,9 @@ skills = {
 }
 
 education = [
+    ("PhD Student", "School of Physical Education, Sport and Exercise Sciences, University of Otago, New Zealand", "Feb 2026 – Present", [
+        "Thesis topic: From Head Acceleration Events to Decision Support: Modelling Cumulative Head Impact Load.",
+        "Research areas: concussion, biomechanics, AI and machine learning."]),
     ("Post Graduate Program, Data Science and Business Analytics", "The University of Texas at Austin, McCombs School of Business · 89.91%", "2020 – 2021"),
     ("Master of Physiotherapy (Sports)", "MYAS-GNDU, Guru Nanak Dev University, Amritsar · 8.85 CGPA", "2017 – 2019"),
     ("Bachelor of Physiotherapy", "National Institute for Locomotor Disabilities, Kolkata · 66.38%", "2012 – 2017"),
@@ -125,9 +139,14 @@ awards = [
 ]
 
 
+def app_list():
+    return '<ul class="apps">' + "".join(
+        f"<li><strong>{a(t, u)}</strong><span>{escape(d)}</span></li>" for t, u, d in sports_os_apps) + "</ul>"
+
+
 def cards(rows):
     return '<div class="grid">' + "".join(
-        f'<article class="card"><h3>{a(t, u)}</h3><p>{escape(d)}</p><p class="tag">{escape(s)}</p></article>'
+        f'<article class="card"><h3>{a(t, u)}</h3><p>{escape(d)}</p>{app_list() if t == "My Sports OS" else ""}<div class="chips">{"".join(f"<span>{escape(x)}</span>" for x in s.split(" · "))}</div></article>'
         for t, u, d, s in rows) + "</div>"
 
 
@@ -135,26 +154,53 @@ def refs(rows):
     return ul(f'<strong>{a(t, u)}</strong><br><span class="org">{escape(m)}</span>' for t, u, m in rows)
 
 
+MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+
+
+def start_of(date):
+    first = date.split("–")[0].split()
+    return (int(first[-1]), MONTHS.index(first[0]) + 1 if len(first) > 1 else 6)
+
+
+def timeline():
+    rows = [("Work", e) for e in experience]
+    rows += [("Education", e) for e in education]
+    # education is listed by year only; these are the start months from the CV
+    starts = {"2020 – 2021": (2020, 6), "2017 – 2019": (2017, 7), "2012 – 2017": (2012, 8)}
+    rows.append(("Teaching", ("Mentor and Teacher, Sports Analytics", "Online classes: curriculum, lectures, projects and assessment", "Mar 2023 – Jun 2024", ())))
+    rows.sort(key=lambda r: starts.get(r[1][2]) or start_of(r[1][2]), reverse=True)
+    out, year, side = [], None, 0
+    for kind, e in rows:
+        y = (starts.get(e[2]) or start_of(e[2]))[0]
+        if y != year:
+            year = y
+            out.append(f'<div class="year"><span>{y}</span></div>')
+        cls = f'{"left" if side % 2 == 0 else "right"} {kind.lower()}'
+        out.append(entry(*e).replace("<article>", f'<article class="{cls}"><p class="kind">{kind}</p>', 1))
+        side += 1
+    buttons = "".join(f'<button type="button" data-kind="{k}" aria-pressed="{str(k == "all").lower()}">{n}</button>'
+                      for k, n in [("all", "All"), ("work", "Work"), ("education", "Education"), ("teaching", "Teaching")])
+    return f'<div class="filters">{buttons}</div><div class="timeline">{"".join(out)}</div>'
+
+
 body = "".join([
     section("about", "About", ul([
+        "PhD student at the University of Otago, New Zealand, modelling cumulative head impact load in relation to concussion.",
         "Sports physiotherapist and sports scientist with 5+ years in rehabilitation, injury prevention, assessment and biomechanics.",
         "Data scientist with 3+ years, building models that predict human performance and health outcomes.",
         "Full stack developer with 2+ years in React, React Native, Python and Django."])),
-    section("experience", "Experience", "".join(entry(*e) for e in experience)),
+    section("timeline", "Timeline", timeline()),
     section("projects", "Projects", cards(projects)),
-    section("publications", "Publications", refs(publications)),
-    section("books", "Books", refs(books)),
-    section("skills", "Skills", "<dl>" + "".join(f"<dt>{escape(k)}</dt><dd>{escape(v)}</dd>" for k, v in skills.items()) + "</dl>"),
-    section("education", "Education", "".join(entry(*e) for e in education)),
+    section("publications", "Publications", '<div class="list">' + refs(publications) + "</div>"),
+    section("books", "Books", '<div class="list two">' + refs(books) + "</div>"),
+    section("skills", "Skills", '<div class="grid">' + "".join(f'<div class="card"><h3>{escape(k)}</h3><div class="chips">' + "".join(f"<span>{escape(x[0].upper() + x[1:])}</span>" for x in v.split(", ")) + "</div></div>" for k, v in skills.items()) + "</div>"),
     section("awards", "Awards", ul(escape(x) for x in awards)),
-    section("teaching", "Teaching &amp; Podcast",
-            entry("Mentor and Teacher, Sports Analytics", "Online classes: curriculum, lectures, projects and assessment", "Mar 2023 – Jun 2024")
-            + f'<p>{a("Sports Weekly on Spotify", "https://open.spotify.com/show/64zW39Y6qn5hjABTtRHlN2")}: a podcast on sports science, medicine, biomechanics and AI in sport.</p>'),
-    section("writing", "Blogs", '<ul class="cols">' + "".join(f"<li>{a(t, u)}</li>" for t, u in blogs) + "</ul>"),
+    section("podcast", "Podcast", f'<p>{a("Sports Weekly on Spotify", "https://open.spotify.com/show/64zW39Y6qn5hjABTtRHlN2")}: a podcast on sports science, medicine, biomechanics and AI in sport.</p>'),
+    section("writing", "Blogs", '<input id="search" type="search" placeholder="Search articles" aria-label="Search articles"><ul class="cols">' + "".join(f"<li>{a(t, u)}</li>" for t, u in blogs) + "</ul>"),
 ])
 
 nav = "".join(f'<a href="#{i}">{n}</a>' for i, n in [
-    ("experience", "Experience"), ("projects", "Projects"), ("publications", "Publications"),
+    ("timeline", "Timeline"), ("projects", "Projects"), ("publications", "Publications"),
     ("books", "Books"), ("skills", "Skills"), ("writing", "Blogs")])
 
 links = " ".join(a(t, u) for t, u in [
@@ -164,53 +210,36 @@ links = " ".join(a(t, u) for t, u in [
     ("Sports Weekly", "https://open.spotify.com/show/64zW39Y6qn5hjABTtRHlN2"),
 ])
 
+stats = "".join(f"<div><b>{n}</b><span>{t}</span></div>" for n, t in [
+    ("5+", "years in sports science"), ("3+", "years in data science"),
+    ("7", "NCERT textbooks"), (str(len(blogs)), "blog articles")])
+
 page = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Swetank Kumar Pathak | Sports Scientist and Data Scientist</title>
-<meta name="description" content="Sports scientist, sports physiotherapist, full stack developer and data scientist in New Delhi.">
-<style>
-:root{{--bg:#fbfbf9;--card:#fff;--fg:#1d2733;--mute:#5d6b7a;--accent:#0d5c75;--line:#e2e5e8}}
-@media(prefers-color-scheme:dark){{:root{{--bg:#10161d;--card:#18212b;--fg:#e6ebf0;--mute:#9aa8b6;--accent:#62c0dc;--line:#2a3644}}}}
-*{{box-sizing:border-box}}
-html{{scroll-behavior:smooth}}
-body{{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}}
-.wrap{{max-width:860px;margin:auto;padding:0 20px}}
-header{{padding:64px 0 28px}}
-h1{{font-size:clamp(2rem,6vw,3rem);line-height:1.15;margin:0;color:var(--accent)}}
-h2{{font-size:1.35rem;border-bottom:2px solid var(--accent);padding-bottom:6px;margin:48px 0 18px}}
-h3{{font-size:1.02rem;margin:0}}
-a{{color:var(--accent);text-decoration:none}}
-a:hover{{text-decoration:underline}}
-nav{{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0;z-index:1}}
-nav .wrap,.links{{display:flex;flex-wrap:wrap;gap:6px 20px}}
-.role{{font-size:1.1rem;margin:10px 0}}
-.org,.date,.tag{{color:var(--mute);font-size:.9rem;margin:2px 0}}
-.row{{display:flex;justify-content:space-between;gap:4px 16px;flex-wrap:wrap}}
-article{{margin-bottom:22px}}
-ul{{padding-left:20px}}
-li{{margin-bottom:6px}}
-.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}}
-.card{{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0}}
-dt{{font-weight:600}}
-dd{{margin:0 0 14px;color:var(--mute)}}
-.cols{{columns:2 300px}}
-section{{scroll-margin-top:60px}}
-footer{{border-top:1px solid var(--line);margin-top:48px;padding:24px 0;color:var(--mute)}}
-</style>
+<meta name="description" content="PhD student at the University of Otago. Sports scientist, sports physiotherapist, full stack developer and data scientist.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="wrap">
-<h1>Swetank Kumar Pathak</h1>
-<p class="role">Sports Scientist · Sports Physiotherapist · Full Stack Developer · Data Scientist</p>
-<p class="org">New Delhi, India</p>
-<div class="links"><a href="mailto:swetankpathak@gmail.com">Email</a> {links}</div>
-</header>
-<nav><div class="wrap">{nav}</div></nav>
+<header><canvas id="signals" aria-hidden="true"></canvas><div class="wrap hero">
+<div>
+<span class="pill">PhD Student · University of Otago, New Zealand</span>
+<h1>Swetank Kumar<span>Pathak</span></h1>
+<p class="lead">Sports scientist and physiotherapist researching concussion, biomechanics and AI. My PhD models cumulative head impact load, from head acceleration events to decision support.</p>
+<div class="links"><a href="mailto:swetankpathak@gmail.com">Email me</a> {links}</div>
+</div>
+<div class="photo"><img src="photo.jpg" alt="Swetank Kumar Pathak" width="300" height="340"></div>
+</div></header>
+<div class="wrap"><div class="stats">{stats}</div></div>
+<nav class="wrap" aria-label="Sections"><div class="bar"><div class="tabs">{nav}</div></div></nav>
 <main class="wrap">{body}</main>
-<footer><div class="wrap">© Swetank Kumar Pathak</div></footer>
+<footer><div class="wrap"><p>Let's talk about sport, data and software: <a href="mailto:swetankpathak@gmail.com">swetankpathak@gmail.com</a></p><p>© Swetank Kumar Pathak</p></div></footer>
+<script src="app.js"></script>
 </body>
 </html>
 """
