@@ -70,16 +70,25 @@ sports_os_apps = [
     ("Connect", "https://connect.mysportsos.com/", "Find and book local sports grounds"),
 ]
 
-publications = [
-    ("Temporal Features and Performance in Compound Archery: A Sweet Spot Analysis", "", "Sports Biomechanics, under peer review"),
-    ("Temporal Dynamics and Performance in Recurve Archery: A Statistical Analysis of Elite Archers", "", "Accepted for presentation, ICSE 2025, New Delhi"),
-    ("Development of a Sport Science Scoring System: Integrating Decision-Making Models for Performance and Injury Analysis", "", "Accepted for presentation, ICSE 2025, New Delhi"),
-    ("Using the Bland–Altman Plot to Measure Agreement between the Lower Extremity Functional Scale and IKDC Form in Complex Knee Injury", "", "Under peer review"),
-    ("Formulation of Sports Talent Identification Framework", "https://recentscientific.com/formulation-framework-sports-talent-identification", "International Journal of Recent Scientific Research"),
-    ("Cardiovascular Fitness, Sleep Quality, Depression, Fatigue and Quality of Life with respect to Glycated Hemoglobin in Type 2 Diabetes", "https://karger.com/ijd/article/25/3-4/155/175788/Analysis-of-Cardiovascular-Fitness-Sleep-Quality", "International Journal of Diabetes and Metabolism"),
-    ("Machine Learning Approach in Fantasy Sports: Cricket", AIM + "machine-learning-approach-in-fantasy-sports-cricket/", "Analytics India Magazine"),
-    ("Prediction of Anterior Cruciate Ligament Injury Using Machine Learning", "", "Analytics India Magazine"),
-    ("A Primer to Using Data Science in Sports", AIM + "a-primer-to-using-data-science-in-sports/", "Analytics India Magazine"),
+papers = [
+    ("Published in journals", [
+        ("Formulation of Sports Talent Identification Framework", "https://recentscientific.com/formulation-framework-sports-talent-identification", "International Journal of Recent Scientific Research"),
+        ("Cardiovascular Fitness, Sleep Quality, Depression, Fatigue and Quality of Life with respect to Glycated Hemoglobin in Type 2 Diabetes", "https://karger.com/ijd/article/25/3-4/155/175788/Analysis-of-Cardiovascular-Fitness-Sleep-Quality", "International Journal of Diabetes and Metabolism"),
+    ]),
+    ("Conference papers", [
+        ("Temporal Dynamics and Performance in Recurve Archery: A Statistical Analysis of Elite Archers", "", "Accepted for presentation, ICSE 2025, New Delhi"),
+        ("Development of a Sport Science Scoring System: Integrating Decision-Making Models for Performance and Injury Analysis", "", "Accepted for presentation, ICSE 2025, New Delhi"),
+    ]),
+    ("Under peer review", [
+        ("Temporal Features and Performance in Compound Archery: A Sweet Spot Analysis", "", "Sports Biomechanics, under peer review"),
+        ("Using the Bland–Altman Plot to Measure Agreement between the Lower Extremity Functional Scale and IKDC Form in Complex Knee Injury", "", "Under peer review"),
+    ]),
+]
+
+magazine_articles = [
+    ("Machine Learning Approach in Fantasy Sports: Cricket", AIM + "machine-learning-approach-in-fantasy-sports-cricket/"),
+    ("Prediction of Anterior Cruciate Ligament Injury Using Machine Learning", ""),
+    ("A Primer to Using Data Science in Sports", AIM + "a-primer-to-using-data-science-in-sports/"),
 ]
 
 books = [
@@ -128,17 +137,27 @@ skills = {
 education = [
     ("PhD Student", "School of Physical Education, Sport and Exercise Sciences, University of Otago, New Zealand", "Feb 2026 – Present", [
         "Thesis topic: From Head Acceleration Events to Decision Support: Modelling Cumulative Head Impact Load.",
-        "Research areas: concussion, biomechanics, AI and machine learning."]),
+        "Research areas: concussion, biomechanics, AI and machine learning.",
+        "Funded by the Brain Repair Project PhD Scholarship."]),
     ("Post Graduate Program, Data Science and Business Analytics", "The University of Texas at Austin, McCombs School of Business · 89.91%", "2020 – 2021"),
     ("Master of Physiotherapy (Sports)", "MYAS-GNDU, Guru Nanak Dev University, Amritsar · 8.85 CGPA", "2017 – 2019"),
     ("Bachelor of Physiotherapy", "National Institute for Locomotor Disabilities, Kolkata · 66.38%", "2012 – 2017"),
 ]
 
-awards = [
-    "Best Paper Award, 40th Annual Conference of the Indian Association of Sports Medicine",
-    "First Position, Bachelor of Physiotherapy, National Institute for Locomotor Disabilities",
-    "Third Position, Master of Physiotherapy (Sports), MYAS-GNDU",
-    "Winner, McDonald's Mini Hackathon, Great Learning",
+# line icons drawn as SVG, 24 x 24
+ICONS = {
+    "scholarship": '<path d="M12 4 2 9l10 5 10-5-10-5Z"/><path d="M6 11.2V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.8"/><path d="M22 9v6"/>',
+    "membership": '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4"/><path d="M18 14.6c2.1.8 3.5 2.7 3.5 5.4"/>',
+    "award": '<path d="M7 4h10v6a5 5 0 0 1-10 0V4Z"/><path d="M7 6H3.5v1.5A3.5 3.5 0 0 0 7 11"/><path d="M17 6h3.5v1.5A3.5 3.5 0 0 1 17 11"/><path d="M12 15v5"/><path d="M8 20h8"/>',
+}
+
+honours = [
+    ("scholarship", "2026", "Brain Repair Project PhD Scholarship", "University of Otago"),
+    ("membership", "2023 – Present", "Member, National Syllabus and Teaching Learning Material Committee (NSTC)", "National Council of Educational Research and Training (NCERT), India"),
+    ("award", "2019", "Third Position, Master in Physiotherapy (Sports)", "MYAS-GNDU, Department of Sports Science and Medicine, Guru Nanak Dev University, India"),
+    ("award", "2017", "First Position, Bachelor of Physiotherapy", "National Institute for Locomotor Disabilities, India"),
+    ("award", "", "Best Paper Award", "40th Annual Conference of the Indian Association of Sports Medicine"),
+    ("award", "", "Winner, McDonald's Mini Hackathon", "Great Learning"),
 ]
 
 
@@ -190,17 +209,22 @@ body = "".join([
         "Full stack developer with 2+ years in React, React Native, Python and Django."])),
     section("timeline", "Timeline", timeline()),
     section("projects", "Projects", cards(projects)),
-    section("publications", "Publications", '<div class="list">' + refs(publications) + "</div>"),
+    section("papers", "Research Papers", "".join(
+        f'<h3 class="sub">{escape(t)}</h3><div class="list">{refs(rows)}</div>' for t, rows in papers)),
     section("books", "Books", '<div class="list two">' + refs(books) + "</div>"),
     section("skills", "Skills", '<div class="grid">' + "".join(f'<div class="card"><h3>{escape(k)}</h3><div class="chips">' + "".join(f"<span>{escape(x[0].upper() + x[1:])}</span>" for x in v.split(", ")) + "</div></div>" for k, v in skills.items()) + "</div>"),
-    section("awards", "Awards", ul(escape(x) for x in awards)),
+    section("awards", "Honours &amp; Memberships", ul(
+        f'<span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[i]}</svg></span>' + (f'<span class="date">{y}</span>' if y else "")
+        + f'<strong>{escape(t)}</strong><span class="org">{escape(o)}</span>' for i, y, t, o in honours)),
     section("podcast", "Podcast", f'<p>{a("Sports Weekly on Spotify", "https://open.spotify.com/show/64zW39Y6qn5hjABTtRHlN2")}: a podcast on sports science, medicine, biomechanics and AI in sport.</p>'),
-    section("writing", "Blogs", '<input id="search" type="search" placeholder="Search articles" aria-label="Search articles"><ul class="cols">' + "".join(f"<li>{a(t, u)}</li>" for t, u in blogs) + "</ul>"),
+    section("writing", "Articles &amp; Blogs", '<input id="search" type="search" placeholder="Search articles and blogs" aria-label="Search articles and blogs">' + "".join(
+        f'<div class="group"><h3 class="sub">{t}</h3><ul class="cols">' + "".join(f"<li>{a(n, u)}</li>" for n, u in rows) + "</ul></div>"
+        for t, rows in [("Magazine articles · Analytics India Magazine", magazine_articles), ("Blog posts · mostly on Medium", blogs)])),
 ])
 
 nav = "".join(f'<a href="#{i}">{n}</a>' for i, n in [
-    ("timeline", "Timeline"), ("projects", "Projects"), ("publications", "Publications"),
-    ("books", "Books"), ("skills", "Skills"), ("writing", "Blogs")])
+    ("timeline", "Timeline"), ("projects", "Projects"), ("papers", "Papers"),
+    ("books", "Books"), ("skills", "Skills"), ("awards", "Honours"), ("writing", "Articles &amp; Blogs")])
 
 links = " ".join(a(t, u) for t, u in [
     ("LinkedIn", "https://www.linkedin.com/in/swetank-pathak-67826511b/"),
@@ -211,7 +235,7 @@ links = " ".join(a(t, u) for t, u in [
 
 stats = "".join(f"<div><b>{n}</b><span>{t}</span></div>" for n, t in [
     ("9+", "years in sports science"), ("5+", "years in data science"),
-    ("7", "NCERT textbooks"), (str(len(blogs)), "blog articles")])
+    ("7", "NCERT textbooks"), (str(len(blogs)), "blog posts")])
 
 page = f"""<!DOCTYPE html>
 <html lang="en">

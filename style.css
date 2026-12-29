@@ -91,6 +91,8 @@ article.card .chips{margin-top:auto}
 .apps li{background:#ffffffc9;border-radius:12px;padding:12px 16px;margin:0}
 .apps li:first-child{grid-column:1/-1}
 .apps span{display:block;color:var(--mute);font-size:.86rem;line-height:1.5}
+.sub{color:var(--mute);font-size:.95rem;margin:28px 0 12px}
+h2+.sub{margin-top:0}
 .list ul,ul.cols{list-style:none;padding:0;margin:0;display:grid;gap:12px}
 .list li,ul.cols li{padding:18px 22px;margin:0;transition:border-color .2s}
 .list li:hover,ul.cols li:hover{border-color:var(--accent)}
@@ -98,9 +100,11 @@ article.card .chips{margin-top:auto}
 ul.cols li{font-size:.94rem;font-weight:500}
 ul.cols li a{color:var(--fg);display:block}
 #search{width:100%;font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 18px;margin-bottom:14px}
-#awards ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-#awards li{padding:22px;margin:0;font-weight:500}
-#awards li::before{content:"🏆";display:block;font-size:1.7rem;margin-bottom:8px}
+#awards ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+#awards li{padding:22px;margin:0;display:flex;flex-direction:column;align-items:flex-start;gap:8px;line-height:1.45}
+#awards .icon{display:grid;place-items:center;width:46px;height:46px;border-radius:13px;background:var(--soft);color:var(--accent);margin-bottom:4px}
+#awards svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#awards .org{margin:0;font-weight:400}
 #podcast p{padding:24px;margin:0}
 footer{background:#eef6f5;border-top:1px solid var(--line);color:var(--mute);margin-top:100px;padding:48px 0;text-align:center}
 

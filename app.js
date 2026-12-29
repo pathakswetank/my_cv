@@ -37,6 +37,7 @@ all(".filters button").forEach(button => button.onclick = () => {
 document.getElementById("search").oninput = e => {
   const q = e.target.value.trim().toLowerCase();
   all("ul.cols li").forEach(li => { li.hidden = !li.textContent.toLowerCase().includes(q); li.classList.add("in"); });
+  all(".group").forEach(g => { g.hidden = !g.querySelector("li:not([hidden])"); });
 };
 
 // fade cards in as they scroll into view
